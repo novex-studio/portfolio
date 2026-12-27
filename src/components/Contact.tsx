@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy, LoaderCircle } from "lucide-react";
+import { Check, Copy, LoaderCircle, Send } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { services } from "@/content/services";
 import { limits, serviceName, validateContact, type ContactData, type ContactErrors } from "@/lib/contact";
@@ -104,23 +104,21 @@ export function Contact() {
           <p className="mt-8 max-w-sm leading-relaxed text-muted">
             A few sentences are enough. Say what the product should do and when you need it.
           </p>
-          {(site.email || site.telegram) && (
-            <ul className="mt-10 space-y-3 text-lg">
-              {site.email && (
-                <li>
-                  <a className="underline underline-offset-4" href={`mailto:${site.email}`}>
-                    {site.email}
-                  </a>
-                </li>
-              )}
-              {site.telegram && (
-                <li>
-                  <a className="underline underline-offset-4" href={site.telegram} target="_blank" rel="noreferrer">
-                    Message us on Telegram
-                  </a>
-                </li>
-              )}
-            </ul>
+          {site.telegram && (
+            <div className="mt-10">
+              <a className="btn btn-solid w-full sm:w-auto" href={site.telegram} target="_blank" rel="noreferrer">
+                <Send aria-hidden="true" className="size-4" />
+                Message us on Telegram
+              </a>
+              {site.telegramHandle && <p className="mt-3 text-sm text-muted">{site.telegramHandle}</p>}
+            </div>
+          )}
+          {site.email && (
+            <p className="mt-6 text-lg">
+              <a className="underline underline-offset-4" href={`mailto:${site.email}`}>
+                {site.email}
+              </a>
+            </p>
           )}
         </Reveal>
 
@@ -180,6 +178,12 @@ export function Contact() {
               <div className="rounded-xl border border-line-strong p-5">
                 <p>{failureText[status]}</p>
                 <div className="mt-4 flex flex-wrap gap-3">
+                  {site.telegram && (
+                    <a className="btn btn-solid" href={site.telegram} target="_blank" rel="noreferrer">
+                      <Send aria-hidden="true" className="size-4" />
+                      Open Telegram
+                    </a>
+                  )}
                   <button type="button" className="btn btn-ghost" onClick={copy}>
                     {copied === "yes" ? <Check aria-hidden="true" className="size-4" /> : <Copy aria-hidden="true" className="size-4" />}
                     {copied === "yes" ? "Message copied" : "Copy message"}

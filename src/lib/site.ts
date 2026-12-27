@@ -1,4 +1,6 @@
 const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const telegram = process.env.NEXT_PUBLIC_TELEGRAM_URL || "";
+const telegramUser = telegram.match(/t\.me\/(\w+)/)?.[1];
 
 export const site = {
   name: "NOVEX Studio",
@@ -10,7 +12,8 @@ export const site = {
     (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000"),
   github: "https://github.com/novex-studio",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
-  telegram: process.env.NEXT_PUBLIC_TELEGRAM_URL || "",
+  telegram,
+  telegramHandle: telegramUser ? `@${telegramUser}` : "",
 } as const;
 
 export const navigation = [
