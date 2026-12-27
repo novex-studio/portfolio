@@ -24,7 +24,7 @@ Checks: `npm run lint && npm run typecheck`.
 | `TELEGRAM_BOT_TOKEN` | Bot that delivers contact form messages (server only) |
 | `TELEGRAM_CHAT_ID` | Chat that receives them (server only) |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Public email, hidden if empty |
-| `NEXT_PUBLIC_TELEGRAM_URL` | Public Telegram link, hidden if empty |
+| `NEXT_PUBLIC_TELEGRAM_URL` | Main contact link. Production default is in `.env.production` |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL, detected on Vercel if empty |
 
 Until the two `TELEGRAM_*` variables are set, the form tells visitors that the

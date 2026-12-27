@@ -4,8 +4,8 @@ import { navigation, site } from "@/lib/site";
 
 export function Footer() {
   const contacts = [
+    site.telegram && { label: `Telegram ${site.telegramHandle}`.trim(), href: site.telegram },
     site.email && { label: site.email, href: `mailto:${site.email}` },
-    site.telegram && { label: "Telegram", href: site.telegram },
     { label: "GitHub", href: site.github },
   ].filter((c): c is { label: string; href: string } => Boolean(c));
 
